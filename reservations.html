@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Reserve a table at Eden @ Sunset. Book for lunch, dinner, or private dining." />
+  <title>Reservations | Eden @ Sunset</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="navbar__logo"><img src="images/logo.jpeg" alt="Eden @ Sunset" class="navbar__logo-img" /></a>
+      <ul class="navbar__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="ordering.html">Menu</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <a href="reservations.html" class="btn btn-primary navbar__cta">Reserve a Table</a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero__content">
+      <p class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Reservations</p>
+      <h1>Reserve a Table</h1>
+      <p>We look forward to welcoming you. Tables held for 15 minutes after booking time.</p>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section class="section">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;">
+
+        <!-- Info panel -->
+        <div>
+          <span class="tag">Hours of Service</span>
+          <h2>When We're Open</h2>
+          <div class="divider" style="margin-left:0;"></div>
+          <table style="width:100%;border-collapse:collapse;margin-bottom:2rem;">
+            <tr style="border-bottom:1px solid #222222;">
+              <td style="padding:0.7rem 0;color:var(--color-muted);font-size:0.93rem;">Tuesday  to  Thursday</td>
+              <td style="padding:0.7rem 0;font-weight:600;text-align:right;">12pm  to  10pm</td>
+            </tr>
+            <tr style="border-bottom:1px solid #222222;">
+              <td style="padding:0.7rem 0;color:var(--color-muted);font-size:0.93rem;">Friday  to  Saturday</td>
+              <td style="padding:0.7rem 0;font-weight:600;text-align:right;">12pm  to  11:30pm</td>
+            </tr>
+            <tr style="border-bottom:1px solid #222222;">
+              <td style="padding:0.7rem 0;color:var(--color-muted);font-size:0.93rem;">Sunday</td>
+              <td style="padding:0.7rem 0;font-weight:600;text-align:right;">11am  to  9pm</td>
+            </tr>
+            <tr>
+              <td style="padding:0.7rem 0;color:var(--color-muted);font-size:0.93rem;">Monday</td>
+              <td style="padding:0.7rem 0;font-weight:600;text-align:right;color:var(--color-primary);">Closed</td>
+            </tr>
+          </table>
+
+          <span class="tag">Private Dining</span>
+          <h3 style="margin-bottom:0.6rem;">Events & Groups</h3>
+          <p>Hosting a celebration or corporate dinner? Our private dining room seats up to 24 guests. <a href="contact.html" style="color:var(--color-primary);font-weight:700;">Contact us</a> for tailored packages.</p>
+
+          <div style="background:#111111;border:1px solid #222222;border-radius:8px;padding:1.5rem;margin-top:1.5rem;">
+            <h4 style="font-family:var(--font-heading);margin-bottom:0.5rem;">Cancellation Policy</h4>
+            <p style="margin:0;font-size:0.88rem;">We kindly ask for 4 hours' notice for cancellations. Parties of 6+ require 24 hours' notice.</p>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="form-card">
+          <h2 style="margin-bottom:0.3rem;">Make a Reservation</h2>
+          <p style="margin-bottom:2rem;">Fill in your details and we'll confirm within 2 hours.</p>
+
+          <form data-form="reservation" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="res-first">First Name</label>
+                <input id="res-first" type="text" placeholder="Adaeze" required />
+              </div>
+              <div class="form-group">
+                <label for="res-last">Last Name</label>
+                <input id="res-last" type="text" placeholder="Okafor" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="res-email">Email</label>
+                <input id="res-email" type="email" placeholder="you@email.com" required />
+              </div>
+              <div class="form-group">
+                <label for="res-phone">Phone</label>
+                <input id="res-phone" type="tel" placeholder="+234 800 000 0000" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="res-date">Date</label>
+                <input id="res-date" type="date" required />
+              </div>
+              <div class="form-group">
+                <label for="res-time">Preferred Time</label>
+                <select id="res-time" required>
+                  <option value="" disabled selected>Select time</option>
+                  <option>12:00 pm</option>
+                  <option>1:00 pm</option>
+                  <option>2:00 pm</option>
+                  <option>6:00 pm</option>
+                  <option>7:00 pm</option>
+                  <option>7:30 pm</option>
+                  <option>8:00 pm</option>
+                  <option>8:30 pm</option>
+                  <option>9:00 pm</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="res-guests">Number of Guests</label>
+                <select id="res-guests" required>
+                  <option value="" disabled selected>Select</option>
+                  <option>1 Guest</option>
+                  <option>2 Guests</option>
+                  <option>3 Guests</option>
+                  <option>4 Guests</option>
+                  <option>5 Guests</option>
+                  <option>6 Guests</option>
+                  <option>7+ Guests (contact us)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="res-occasion">Occasion (optional)</label>
+                <select id="res-occasion">
+                  <option value="" disabled selected>Select</option>
+                  <option>Birthday</option>
+                  <option>Anniversary</option>
+                  <option>Business Dinner</option>
+                  <option>Date Night</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="res-notes">Special Requests</label>
+              <textarea id="res-notes" placeholder="Dietary requirements, seating preferences, allergies…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:1rem;">Confirm Reservation</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <h3>Eden @ Sunset</h3>
+          <p>A fine dining sanctuary where West African flavour meets global technique. Open Tuesday through Sunday.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="ordering.html">Menu</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Discover</h4>
+          <ul>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="reservations.html">Reservations</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Visit Us</h4>
+          <ul>
+            <li><a href="#">14 Sunset Boulevard, Victoria Island, Lagos</a></li>
+            <li><a href="tel:+2341234567890">+234 123 456 7890</a></li>
+            <li><a href="mailto:hello@edenatsunset.com">hello@edenatsunset.com</a></li>
+            <li><a href="#">Tue to Sun: 12pm  to  11pm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Eden @ Sunset. All rights reserved.</span>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Twitter">TW</a>
+          <a href="#" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

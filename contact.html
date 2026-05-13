@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Eden @ Sunset   get in touch with our team for enquiries, bookings, and feedback." />
+  <title>Contact | Eden @ Sunset</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="navbar__logo"><img src="images/logo.jpeg" alt="Eden @ Sunset" class="navbar__logo-img" /></a>
+      <ul class="navbar__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="ordering.html">Menu</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <a href="reservations.html" class="btn btn-primary navbar__cta">Reserve a Table</a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero__content">
+      <p class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Contact</p>
+      <h1>Get in Touch</h1>
+      <p>We'd love to hear from you. Our team responds within 24 hours.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="section">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;align-items:start;">
+
+        <!-- Contact Info -->
+        <div>
+          <span class="tag">Find Us</span>
+          <h2>Contact Information</h2>
+          <div class="divider" style="margin-left:0;"></div>
+
+          <div style="display:grid;gap:1.8rem;">
+            <div style="display:flex;gap:1rem;align-items:flex-start;">
+              <div style="font-size:1.5rem;flex-shrink:0;">📍</div>
+              <div>
+                <h4 style="font-family:var(--font-heading);margin-bottom:0.3rem;">Address</h4>
+                <p style="margin:0;">14 Sunset Boulevard,<br>Victoria Island, Lagos, Nigeria.</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:flex-start;">
+              <div style="font-size:1.5rem;flex-shrink:0;">📞</div>
+              <div>
+                <h4 style="font-family:var(--font-heading);margin-bottom:0.3rem;">Phone</h4>
+                <p style="margin:0;"><a href="tel:+2341234567890" style="color:var(--color-gold);">+234 123 456 7890</a></p>
+                <p style="margin:0;font-size:0.85rem;">Available Tue to Sun, 10am to 10pm</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:flex-start;">
+              <div style="font-size:1.5rem;flex-shrink:0;">✉️</div>
+              <div>
+                <h4 style="font-family:var(--font-heading);margin-bottom:0.3rem;">Email</h4>
+                <p style="margin:0;"><a href="mailto:hello@edenatsunset.com" style="color:var(--color-gold);">hello@edenatsunset.com</a></p>
+                <p style="margin:0;"><a href="mailto:events@edenatsunset.com" style="color:var(--color-gold);">events@edenatsunset.com</a></p>
+              </div>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:flex-start;">
+              <div style="font-size:1.5rem;flex-shrink:0;">🕐</div>
+              <div>
+                <h4 style="font-family:var(--font-heading);margin-bottom:0.3rem;">Opening Hours</h4>
+                <p style="margin:0 0 0.2rem;">Tue to Thu: 12pm  to  10pm</p>
+                <p style="margin:0 0 0.2rem;">Fri to Sat: 12pm  to  11:30pm</p>
+                <p style="margin:0 0 0.2rem;">Sun: 11am  to  9pm</p>
+                <p style="margin:0;color:var(--color-primary);font-weight:700;">Mon: Closed</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:2rem;">
+            <h4 style="font-family:var(--font-heading);margin-bottom:1rem;">Follow Us</h4>
+            <div class="social-links" style="filter:invert(0);">
+              <a href="#" aria-label="Instagram" style="border-color:#2a2a2a;color:#666666;">IG</a>
+              <a href="#" aria-label="Twitter"   style="border-color:#2a2a2a;color:#666666;">TW</a>
+              <a href="#" aria-label="Facebook"  style="border-color:#2a2a2a;color:#666666;">FB</a>
+              <a href="#" aria-label="TikTok"    style="border-color:#2a2a2a;color:#666666;">TK</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="form-card">
+          <h2 style="margin-bottom:0.3rem;">Send Us a Message</h2>
+          <p style="margin-bottom:2rem;">For general enquiries, feedback, press, and partnerships.</p>
+
+          <form data-form="contact" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ct-name">Full Name</label>
+                <input id="ct-name" type="text" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label for="ct-email">Email Address</label>
+                <input id="ct-email" type="email" placeholder="you@email.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ct-subject">Subject</label>
+              <select id="ct-subject">
+                <option value="" disabled selected>Select a topic</option>
+                <option>General Enquiry</option>
+                <option>Reservation Assistance</option>
+                <option>Private Event Enquiry</option>
+                <option>Menu / Dietary Question</option>
+                <option>Press & Media</option>
+                <option>Partnership / Collaboration</option>
+                <option>Feedback</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ct-message">Message</label>
+              <textarea id="ct-message" placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:1rem;">Send Message</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP PLACEHOLDER -->
+  <section style="background:#111111;height:340px;display:flex;align-items:center;justify-content:center;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;">
+    <div class="text-center">
+      <p style="font-size:2rem;margin-bottom:0.5rem;">🗺️</p>
+      <p style="color:var(--color-muted);font-weight:600;">Interactive map   embed Google Maps here</p>
+      <p style="color:var(--color-muted);font-size:0.85rem;">14 Sunset Boulevard, Victoria Island, Lagos</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <h3>Eden @ Sunset</h3>
+          <p>A fine dining sanctuary where West African flavour meets global technique. Open Tuesday through Sunday.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="ordering.html">Menu</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Discover</h4>
+          <ul>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="reservations.html">Reservations</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Visit Us</h4>
+          <ul>
+            <li><a href="#">14 Sunset Boulevard, Victoria Island, Lagos</a></li>
+            <li><a href="tel:+2341234567890">+234 123 456 7890</a></li>
+            <li><a href="mailto:hello@edenatsunset.com">hello@edenatsunset.com</a></li>
+            <li><a href="#">Tue to Sun: 12pm  to  11pm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Eden @ Sunset. All rights reserved.</span>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Twitter">TW</a>
+          <a href="#" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

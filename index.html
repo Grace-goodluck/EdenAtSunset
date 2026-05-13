@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Eden @ Sunset   Fine dining where every moment glows. Reservations, menus, and events." />
+  <title>Eden @ Sunset | Fine Dining Restaurant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="navbar__logo"><img src="images/logo.jpeg" alt="Eden @ Sunset" class="navbar__logo-img" /></a>
+      <ul class="navbar__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="ordering.html">Menu</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <a href="reservations.html" class="btn btn-primary navbar__cta">Reserve a Table</a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Fine Dining &nbsp;|&nbsp; Lagos, Nigeria</p>
+      <h1 class="hero__title">Where Every Moment<br>Glows Golden</h1>
+      <p class="hero__subtitle">An intimate sanctuary of flavour, fire, and fading light. Discover cuisine crafted to move you.</p>
+      <div class="hero__actions">
+        <a href="reservations.html" class="btn btn-primary">Book a Table</a>
+        <a href="ordering.html" class="btn btn-outline">Explore Our Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO STRIP -->
+  <section class="section">
+    <div class="container text-center">
+      <span class="tag">Our Promise</span>
+      <h2>A Dining Experience Like No Other</h2>
+      <div class="divider"></div>
+      <p style="max-width:620px;margin:0 auto 3rem;">
+        At Eden @ Sunset, we marry West African culinary heritage with modern fine dining technique   each plate a canvas painted with local produce, bold spice, and quiet elegance.
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-top:1rem;">
+        <div>
+          <h3 style="color:var(--color-gold);font-size:2.5rem;margin-bottom:0.3rem;">8+</h3>
+          <p style="margin:0;">Years of Excellence</p>
+        </div>
+        <div>
+          <h3 style="color:var(--color-gold);font-size:2.5rem;margin-bottom:0.3rem;">120</h3>
+          <p style="margin:0;">Seats, Indoors & Terrace</p>
+        </div>
+        <div>
+          <h3 style="color:var(--color-gold);font-size:2.5rem;margin-bottom:0.3rem;">40+</h3>
+          <p style="margin:0;">Signature Dishes</p>
+        </div>
+        <div>
+          <h3 style="color:var(--color-gold);font-size:2.5rem;margin-bottom:0.3rem;">4.9★</h3>
+          <p style="margin:0;">Average Guest Rating</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED DISHES -->
+  <section class="section" style="background:#1a0a02;">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:3rem;">
+        <span class="tag">Chef's Selection</span>
+        <h2>Signature Dishes</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card__img" style="background:linear-gradient(135deg,#c87941,#7a3010);"></div>
+          <div class="card__body">
+            <h3>Suya Glazed Wagyu Ribs</h3>
+            <p>Slow braised wagyu short ribs coated in house suya spice, served with jollof risotto and roasted plantain.</p>
+            <span class="card__price">₦28,500</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__img" style="background:linear-gradient(135deg,#d4a04a,#8b5e1a);"></div>
+          <div class="card__body">
+            <h3>Palm Butter Lobster</h3>
+            <p>Butter poached Atlantic lobster tail in a velvety palm nut bisque, finished with crispy plantain chips.</p>
+            <span class="card__price">₦35,000</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__img" style="background:linear-gradient(135deg,#8a4020,#3a1a08);"></div>
+          <div class="card__body">
+            <h3>Egusi Crusted Sea Bass</h3>
+            <p>Pan seared sea bass with an egusi seed crust, miso infused beurre blanc, and wilted water spinach.</p>
+            <span class="card__price">₦22,000</span>
+          </div>
+        </div>
+      </div>
+      <div class="text-center" style="margin-top:2.5rem;">
+        <a href="ordering.html" class="btn btn-primary">View Full Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MERCHANDISE -->
+  <section class="section" style="background:#000000;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;">
+    <div class="container">
+      <div class="merch-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;">
+
+        <div style="position:relative;border-radius:8px;overflow:hidden;">
+          <img src="images/tshirt.jpeg" alt="Eden @ Sunset branded merchandise" style="width:100%;height:480px;object-fit:cover;display:block;border-radius:8px;" />
+          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.45) 0%,transparent 55%);border-radius:8px;"></div>
+        </div>
+
+        <div>
+          <span class="tag">Merchandise</span>
+          <div style="display:inline-flex;align-items:center;gap:0.6rem;background:#1a1000;border:1px solid var(--color-gold);border-radius:30px;padding:0.3rem 1rem;margin-bottom:1.5rem;margin-left:0.8rem;">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--color-gold);display:inline-block;animation:pulse 1.8s ease-in-out infinite;"></span>
+            <span style="font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--color-gold);">Coming Soon</span>
+          </div>
+          <h2 style="color:#ffffff;font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem;">Wear the Story</h2>
+          <div class="divider" style="margin-left:0;"></div>
+          <p style="color:#aaaaaa;font-size:1.05rem;margin-bottom:1rem;">
+            The Eden @ Sunset experience doesn't have to end when you leave the table. Our debut collection brings the brand's signature boldness into your wardrobe   limited pieces, crafted with the same attention to detail as everything we do.
+          </p>
+          <p style="color:#666666;font-size:0.92rem;margin-bottom:2rem;">
+            Premium heavyweight tees, hoodies, and accessories. Each piece carries the Eden mark. Drop 01 launching soon   get notified first.
+          </p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+            <button onclick="showToast('You\'re on the list! We\'ll notify you when the collection drops.')" class="btn btn-gold">Notify Me</button>
+            <span style="font-size:0.82rem;color:#555555;letter-spacing:0.05em;">Drop 01 &middot; Limited Edition</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.75); }
+    }
+    @media (max-width: 768px) {
+      .merch-grid { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+      .merch-grid img { height: 280px !important; }
+    }
+  </style>
+
+  <!-- CTA BAND -->
+  <section class="section section--dark text-center">
+    <div class="container">
+      <span class="tag">Reservations</span>
+      <h2>Reserve Your Evening</h2>
+      <div class="divider"></div>
+      <p style="max-width:500px;margin:0 auto 2rem;">
+        Tables fill quickly, especially on weekends. Secure yours today and let us craft an unforgettable evening for you.
+      </p>
+      <a href="reservations.html" class="btn btn-gold">Book a Table</a>
+    </div>
+  </section>
+
+  <!-- UPCOMING EVENTS PREVIEW -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:3rem;">
+        <span class="tag">What's On</span>
+        <h2>Upcoming Events</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card__body">
+            <span class="tag">May 17, 2026</span>
+            <h3>Jazz Under the Stars</h3>
+            <p>Live jazz quartet, curated cocktails, and a special 5 course tasting menu under our open terrace sky.</p>
+            <a href="events.html" class="btn btn-outline" style="color:var(--color-gold);border-color:var(--color-gold);">Learn More</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <span class="tag">May 24, 2026</span>
+            <h3>Chef's Table Experience</h3>
+            <p>An exclusive 8 seat experience with Chef Adaeze   watch, learn, and dine on a live cooked seasonal tasting.</p>
+            <a href="events.html" class="btn btn-outline" style="color:var(--color-gold);border-color:var(--color-gold);">Learn More</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <span class="tag">Jun 1, 2026</span>
+            <h3>Wine & Sunset Pairing</h3>
+            <p>Guided wine pairings across four courses with our sommelier, timed perfectly to catch the golden hour.</p>
+            <a href="events.html" class="btn btn-outline" style="color:var(--color-gold);border-color:var(--color-gold);">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location-section">
+    <div class="location-section__wrap">
+      <img src="images/banner.jpeg" alt="Eden @ Sunset restaurant, Victoria Island Lagos" />
+      <div class="location-section__overlay">
+        <div class="container">
+          <div class="location-section__text">
+            <span class="tag">Find Us</span>
+            <h2>Dine Where the City<br>Meets the Sky</h2>
+            <div class="divider" style="margin-left:0;"></div>
+            <div class="location-section__detail">
+              <strong>📍</strong> 14 Sunset Boulevard, Victoria Island, Lagos
+            </div>
+            <div class="location-section__detail">
+              <strong>🕐</strong> Tue to Thu 12pm to 10pm &nbsp;|&nbsp; Fri to Sat 12pm to 11:30pm &nbsp;|&nbsp; Sun 11am to 9pm
+            </div>
+            <div class="location-section__detail">
+              <strong>📞</strong> +234 123 456 7890
+            </div>
+            <div class="location-section__actions">
+              <a href="contact.html" class="btn btn-outline">Get Directions</a>
+              <a href="reservations.html" class="btn btn-gold">Reserve a Table</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <h3>Eden @ Sunset</h3>
+          <p>A fine dining sanctuary where West African flavour meets global technique. Open Tuesday through Sunday.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="ordering.html">Menu</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Discover</h4>
+          <ul>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="reservations.html">Reservations</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Visit Us</h4>
+          <ul>
+            <li><a href="#">14 Sunset Boulevard, Victoria Island, Lagos</a></li>
+            <li><a href="tel:+2341234567890">+234 123 456 7890</a></li>
+            <li><a href="mailto:hello@edenatsunset.com">hello@edenatsunset.com</a></li>
+            <li><a href="#">Tue to Sun: 12pm  to  11pm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Eden @ Sunset. All rights reserved.</span>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Twitter">TW</a>
+          <a href="#" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

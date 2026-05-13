@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse photos of Eden @ Sunset   our dishes, ambience, and private events." />
+  <title>Gallery | Eden @ Sunset</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .gallery-filter { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .filter-btn {
+      padding:0.45rem 1.1rem; border-radius:30px;
+      font-family:var(--font-subheading);
+      font-size:0.88rem; font-weight:600; letter-spacing:0.15em;
+      text-transform:uppercase; cursor:pointer;
+      background:transparent; border:2px solid #2a2a2a;
+      color:#888888; transition:var(--transition);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background:var(--color-gold); border-color:var(--color-gold);
+      color:var(--color-dark);
+    }
+    .gallery-item[data-cat].hidden { display:none; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="navbar__logo"><img src="images/logo.jpeg" alt="Eden @ Sunset" class="navbar__logo-img" /></a>
+      <ul class="navbar__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="ordering.html">Menu</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <a href="reservations.html" class="btn btn-primary navbar__cta">Reserve a Table</a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero__content">
+      <p class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Gallery</p>
+      <h1>Gallery</h1>
+      <p>A glimpse into the world of Eden @ Sunset.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section">
+    <div class="container">
+      <div class="gallery-filter">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="food">Food</button>
+        <button class="filter-btn" data-filter="ambience">Ambience</button>
+        <button class="filter-btn" data-filter="events">Events</button>
+        <button class="filter-btn" data-filter="team">Team</button>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Food -->
+        <div class="gallery-item" data-cat="food" title="Suya Wagyu Ribs">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#c87941,#4a1a06);"></div>
+          <div class="gallery-item__overlay"><span>&#128247;</span></div>
+        </div>
+        <div class="gallery-item" data-cat="food" title="Palm Butter Lobster">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#d4a04a,#8b3a10);"></div>
+          <div class="gallery-item__overlay"><span>&#128247;</span></div>
+        </div>
+        <div class="gallery-item" data-cat="food" title="Egusi Sea Bass">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#7a4020,#2a0c02);"></div>
+          <div class="gallery-item__overlay"><span>&#128247;</span></div>
+        </div>
+        <div class="gallery-item" data-cat="food" title="Hibiscus Tart">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#c04060,#5a1020);"></div>
+          <div class="gallery-item__overlay"><span>&#128247;</span></div>
+        </div>
+        <!-- Ambience -->
+        <div class="gallery-item" data-cat="ambience" title="The Terrace">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#e08030,#6a2008);"></div>
+          <div class="gallery-item__overlay"><span>&#128247;</span></div>
+        </div>
+        <div class="gallery-item" data-cat="ambience" title="Dining Room">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#6a3810,#1a0805);"></div>
+          <div class="gallery-item__overlay"><span>&#128247;</span></div>
+        </div>
+        <div class="gallery-item" data-cat="ambience" title="Bar Area">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#c09050,#502a08);"></div>
+          <div class="gallery-item__overlay"><span>&#128247;</span></div>
+        </div>
+        <!-- Events -->
+        <div class="gallery-item" data-cat="events" title="Jazz Night">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#405080,#0a1030);"></div>
+          <div class="gallery-item__overlay"><span>&#128247;</span></div>
+        </div>
+        <div class="gallery-item" data-cat="events" title="Wine Pairing">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#702040,#200810);"></div>
+          <div class="gallery-item__overlay"><span>&#128247;</span></div>
+        </div>
+        <!-- Team -->
+        <div class="gallery-item" data-cat="team" title="Chef Adaeze">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#8a4020,#2a0e05);"></div>
+          <div class="gallery-item__overlay"><span>&#128247;</span></div>
+        </div>
+        <div class="gallery-item" data-cat="team" title="Kitchen Team">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#b05030,#3a1206);"></div>
+          <div class="gallery-item__overlay"><span>&#128247;</span></div>
+        </div>
+        <div class="gallery-item" data-cat="food" title="Sunset Spritz Cocktail">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#d46020,#701808);"></div>
+          <div class="gallery-item__overlay"><span>&#128247;</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+    <button class="lightbox__close" aria-label="Close lightbox">&times;</button>
+    <img src="" alt="Gallery image" />
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <h3>Eden @ Sunset</h3>
+          <p>A fine dining sanctuary where West African flavour meets global technique. Open Tuesday through Sunday.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="ordering.html">Menu</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Discover</h4>
+          <ul>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="reservations.html">Reservations</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Visit Us</h4>
+          <ul>
+            <li><a href="#">14 Sunset Boulevard, Victoria Island, Lagos</a></li>
+            <li><a href="tel:+2341234567890">+234 123 456 7890</a></li>
+            <li><a href="mailto:hello@edenatsunset.com">hello@edenatsunset.com</a></li>
+            <li><a href="#">Tue to Sun: 12pm  to  11pm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Eden @ Sunset. All rights reserved.</span>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Twitter">TW</a>
+          <a href="#" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.gallery-item[data-cat]').forEach(item => {
+          item.classList.toggle('hidden', filter !== 'all' && item.dataset.cat !== filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

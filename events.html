@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Upcoming events at Eden @ Sunset   jazz nights, chef's tables, wine pairings and more." />
+  <title>Events | Eden @ Sunset</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .event-card {
+      display:grid; grid-template-columns:100px 1fr auto;
+      gap:1.5rem; align-items:center;
+      background:#111111; border-radius:var(--radius);
+      padding:1.5rem; border:1px solid #222222; box-shadow:0 2px 14px rgba(0,0,0,0.4);
+      transition:transform var(--transition), box-shadow var(--transition);
+    }
+    .event-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(0,0,0,0.6); border-color:var(--color-gold); }
+    .event-date {
+      text-align:center; background:var(--color-primary);
+      color:#fff; border-radius:var(--radius);
+      padding:0.8rem 0.5rem;
+    }
+    .event-date__day   { font-size:2rem; font-weight:700; line-height:1; }
+    .event-date__month { font-family:var(--font-subheading); font-size:0.85rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; }
+    .event-info h3 { margin-bottom:0.3rem; }
+    .event-info p  { margin:0; font-size:0.9rem; }
+    .event-meta { display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.5rem; }
+    .event-meta span {
+      font-size:0.75rem; font-weight:700; letter-spacing:0.08em;
+      text-transform:uppercase; padding:0.2rem 0.7rem;
+      font-family:var(--font-subheading); font-weight:500;
+      border-radius:20px; background:#1a1a1a; color:#888888;
+    }
+    @media(max-width:600px){
+      .event-card { grid-template-columns:1fr; }
+      .event-date { display:flex; gap:0.5rem; align-items:center; width:fit-content; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="navbar__logo"><img src="images/logo.jpeg" alt="Eden @ Sunset" class="navbar__logo-img" /></a>
+      <ul class="navbar__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="ordering.html">Menu</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <a href="reservations.html" class="btn btn-primary navbar__cta">Reserve a Table</a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero__content">
+      <p class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Events</p>
+      <h1>Events & Experiences</h1>
+      <p>Beyond dining   moments designed to be remembered.</p>
+    </div>
+  </section>
+
+  <!-- UPCOMING EVENTS -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:3rem;">
+        <span class="tag">Coming Up</span>
+        <h2>Upcoming Events</h2>
+        <div class="divider"></div>
+      </div>
+      <div style="display:grid;gap:1.2rem;">
+
+        <div class="event-card">
+          <div class="event-date">
+            <div class="event-date__day">17</div>
+            <div class="event-date__month">May</div>
+          </div>
+          <div class="event-info">
+            <h3>Jazz Under the Stars</h3>
+            <p>Live jazz quartet performs under our open terrace. A curated 5 course tasting menu is served alongside artisan cocktails. Seating is limited to 40 guests for an intimate experience.</p>
+            <div class="event-meta">
+              <span>7:00 pm  to  11:00 pm</span>
+              <span>₦45,000 per person</span>
+              <span>Limited seats</span>
+            </div>
+          </div>
+          <div>
+            <a href="reservations.html" class="btn btn-primary" style="white-space:nowrap;">Book Now</a>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-date">
+            <div class="event-date__day">24</div>
+            <div class="event-date__month">May</div>
+          </div>
+          <div class="event-info">
+            <h3>Chef's Table Experience</h3>
+            <p>An exclusive 8 seat experience with Executive Chef Adaeze Okafor. Watch, interact, and dine on a live cooked, 8 course seasonal tasting menu. Q&amp;A and signed menu card included.</p>
+            <div class="event-meta">
+              <span>6:30 pm  to  10:30 pm</span>
+              <span>₦85,000 per person</span>
+              <span>8 seats only</span>
+            </div>
+          </div>
+          <div>
+            <a href="reservations.html" class="btn btn-primary" style="white-space:nowrap;">Book Now</a>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-date">
+            <div class="event-date__day">01</div>
+            <div class="event-date__month">Jun</div>
+          </div>
+          <div class="event-info">
+            <h3>Wine & Sunset Pairing</h3>
+            <p>Our sommelier Emmanuel guides guests through four exceptional wine pairings   each course timed to catch the golden hour sunset over the Victoria Island skyline.</p>
+            <div class="event-meta">
+              <span>5:30 pm  to  9:00 pm</span>
+              <span>₦55,000 per person</span>
+              <span>Terrace seating</span>
+            </div>
+          </div>
+          <div>
+            <a href="reservations.html" class="btn btn-primary" style="white-space:nowrap;">Book Now</a>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-date">
+            <div class="event-date__day">14</div>
+            <div class="event-date__month">Jun</div>
+          </div>
+          <div class="event-info">
+            <h3>Father's Day Brunch</h3>
+            <p>Celebrate Dad with a lavish brunch spread   unlimited starters, mains, desserts, and a complimentary glass of champagne for the guest of honour.</p>
+            <div class="event-meta">
+              <span>11:00 am  to  3:00 pm</span>
+              <span>₦32,000 per person</span>
+              <span>Family friendly</span>
+            </div>
+          </div>
+          <div>
+            <a href="reservations.html" class="btn btn-primary" style="white-space:nowrap;">Book Now</a>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-date">
+            <div class="event-date__day">28</div>
+            <div class="event-date__month">Jun</div>
+          </div>
+          <div class="event-info">
+            <h3>Afrobeats & Cuisine Night</h3>
+            <p>An evening where food meets music. Guest DJ, open bar from 9pm, and a special a la carte menu celebrating bold West African flavours.</p>
+            <div class="event-meta">
+              <span>7:00 pm  to  1:00 am</span>
+              <span>₦25,000 entry + menu</span>
+              <span>18+ event</span>
+            </div>
+          </div>
+          <div>
+            <a href="reservations.html" class="btn btn-primary" style="white-space:nowrap;">Book Now</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVATE EVENTS -->
+  <section class="section" style="background:#1a0a02;">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+        <div>
+          <span class="tag">Private Hire</span>
+          <h2>Host Your Own Event</h2>
+          <div class="divider" style="margin-left:0;"></div>
+          <p>Eden @ Sunset is available for private hire   weddings, corporate events, product launches, and intimate celebrations. Our dedicated events team will work with you to create a bespoke menu, décor, and experience.</p>
+          <ul style="margin:1rem 0 2rem;display:grid;gap:0.7rem;">
+            <li style="display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:var(--color-gold);font-weight:700;">✓</span> Full venue buyout (up to 120 guests)</li>
+            <li style="display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:var(--color-gold);font-weight:700;">✓</span> Bespoke menu design with Chef Adaeze</li>
+            <li style="display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:var(--color-gold);font-weight:700;">✓</span> Dedicated event coordinator</li>
+            <li style="display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:var(--color-gold);font-weight:700;">✓</span> AV, florals, and décor support</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary">Enquire About Private Events</a>
+        </div>
+        <div style="background:linear-gradient(135deg,#4a1a06,#c9603a);height:380px;border-radius:8px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <h3>Eden @ Sunset</h3>
+          <p>A fine dining sanctuary where West African flavour meets global technique. Open Tuesday through Sunday.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="ordering.html">Menu</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Discover</h4>
+          <ul>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="reservations.html">Reservations</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Visit Us</h4>
+          <ul>
+            <li><a href="#">14 Sunset Boulevard, Victoria Island, Lagos</a></li>
+            <li><a href="tel:+2341234567890">+234 123 456 7890</a></li>
+            <li><a href="mailto:hello@edenatsunset.com">hello@edenatsunset.com</a></li>
+            <li><a href="#">Tue to Sun: 12pm  to  11pm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Eden @ Sunset. All rights reserved.</span>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Twitter">TW</a>
+          <a href="#" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

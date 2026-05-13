@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore the full menu at Eden @ Sunset   Nigerian cuisine, continental dishes, cocktails, wines, and more." />
+  <title>Menu | Eden @ Sunset</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .menu-tabs { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+    .menu-tab {
+      padding:0.55rem 1.3rem; border-radius:30px;
+      font-family:var(--font-subheading);
+      font-size:0.88rem; font-weight:600; letter-spacing:0.12em;
+      text-transform:uppercase; cursor:pointer;
+      background:transparent; border:2px solid #2a2a2a;
+      color:#888888; transition:var(--transition);
+    }
+    .menu-tab.active, .menu-tab:hover {
+      background:var(--color-primary); border-color:var(--color-primary);
+      color:#fff;
+    }
+    .menu-section { display:none; }
+    .menu-section.active { display:block; }
+    .menu-list { display:grid; gap:1rem; }
+    .menu-item {
+      display:grid; grid-template-columns:1fr auto;
+      gap:1rem; align-items:start;
+      padding:1.4rem; background:#111111;
+      border-radius:var(--radius); border:1px solid #222222;
+      transition:border-color var(--transition);
+    }
+    .menu-item:hover { border-color:#333333; }
+    .menu-item__name {
+      font-family:var(--font-heading); font-size:1.05rem;
+      color:#ffffff; margin-bottom:0.2rem; font-weight:600;
+    }
+    .menu-item__desc { font-size:0.86rem; color:#777777; margin:0; line-height:1.55; }
+    .menu-item__badge {
+      display:inline-block; font-size:0.65rem; font-weight:700;
+      letter-spacing:0.1em; text-transform:uppercase;
+      padding:0.18rem 0.6rem; border-radius:20px; margin-bottom:0.35rem;
+    }
+    .badge-veg      { background:#0d2b10; color:#4caf50; }
+    .badge-spicy    { background:#2a0808; color:#ff6b6b; }
+    .badge-new      { background:#1a1400; color:#ffb800; }
+    .badge-sig      { background:#1a0a02; color:var(--color-gold); border:1px solid #3a2000; }
+    .badge-na       { background:#0a1a28; color:#64b5f6; }
+    .menu-item__right { text-align:right; min-width:110px; flex-shrink:0; }
+    .menu-item__price { font-weight:700; color:var(--color-gold); font-size:1rem; display:block; margin-bottom:0.55rem; }
+    .menu-item__note  { font-size:0.72rem; color:#555555; display:block; margin-bottom:0.55rem; }
+    .qty-control { display:flex; align-items:center; gap:0.45rem; justify-content:flex-end; }
+    .qty-btn {
+      width:26px; height:26px; border-radius:50%;
+      border:2px solid var(--color-gold); background:none;
+      color:var(--color-gold); font-size:1rem; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition:background var(--transition), color var(--transition);
+    }
+    .qty-btn:hover { background:var(--color-gold); color:#000000; }
+    .qty-input {
+      width:32px; text-align:center; border:none;
+      font-size:0.95rem; font-weight:700; background:none; color:#ffffff;
+    }
+    .menu-cat-label {
+      font-family:var(--font-subheading); font-size:0.85rem;
+      font-weight:600; letter-spacing:0.22em;
+      text-transform:uppercase; color:var(--color-gold);
+      padding:1.8rem 0 0.75rem; border-bottom:1px solid #1c1c1c;
+      margin-bottom:1rem;
+    }
+    .menu-cat-label:first-child { padding-top:0; }
+    .order-bar {
+      position:fixed; bottom:0; left:0; width:100%;
+      background:#000000; color:#fff; border-top:1px solid #1c1c1c;
+      padding:1rem 1.5rem; display:flex;
+      justify-content:space-between; align-items:center;
+      z-index:900; transform:translateY(100%);
+      transition:transform 0.35s ease;
+    }
+    .order-bar.visible { transform:translateY(0); }
+    @media(max-width:600px){
+      .menu-item { grid-template-columns:1fr; }
+      .menu-item__right { text-align:left; }
+      .qty-control { justify-content:flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="navbar__logo"><img src="images/logo.jpeg" alt="Eden @ Sunset" class="navbar__logo-img" /></a>
+      <ul class="navbar__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="ordering.html">Menu</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <a href="reservations.html" class="btn btn-primary navbar__cta">Reserve a Table</a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero__content">
+      <p class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Menu</p>
+      <h1>Our Menu</h1>
+      <p>Dine in, or order for delivery and pick up. <a href="reservations.html" style="color:var(--color-gold);">Reserve a table</a> for the full experience.</p>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="section">
+    <div class="container">
+
+      <div class="menu-tabs">
+        <button class="menu-tab active" data-tab="nigerian">Nigerian &amp; W.A.</button>
+        <button class="menu-tab" data-tab="continental">Continental</button>
+        <button class="menu-tab" data-tab="starters">Small Chops</button>
+        <button class="menu-tab" data-tab="desserts">Desserts</button>
+        <button class="menu-tab" data-tab="cocktails">Cocktails</button>
+        <button class="menu-tab" data-tab="mocktails">Mocktails</button>
+        <button class="menu-tab" data-tab="wines">Wines &amp; Spirits</button>
+        <button class="menu-tab" data-tab="nigdrinks">Nigerian Drinks</button>
+        <button class="menu-tab" data-tab="softies">Soft Drinks</button>
+      </div>
+
+      <!-- ===== NIGERIAN & WEST AFRICAN ===== -->
+      <div class="menu-section active" id="nigerian">
+        <div class="menu-list">
+
+          <div class="menu-cat-label">Soups</div>
+
+          <div class="menu-item" data-price="12500">
+            <div>
+              <span class="menu-item__badge badge-sig">Chef's Choice</span>
+              <div class="menu-item__name">Ofe Onugbu (Bitter Leaf Soup)</div>
+              <p class="menu-item__desc">Rich Igbo bitter leaf soup slow cooked with assorted meats, stockfish, smoked fish, and palm oil. Served with your choice of swallow.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;12,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="14500">
+            <div>
+              <span class="menu-item__badge badge-sig">House Favourite</span>
+              <div class="menu-item__name">Banga Soup (Ofe Akwu)</div>
+              <p class="menu-item__desc">Creamy Delta palm nut soup with fresh catfish, periwinkle, beletete spice, and oburunbebe stick. A true Southern Nigerian classic.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;14,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="13500">
+            <div>
+              <div class="menu-item__name">Afang Soup</div>
+              <p class="menu-item__desc">Efik specialty of afang leaves and waterleaf with assorted meats, cow skin (ponmo), periwinkle, and smoked fish in palm oil.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;13,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="12000">
+            <div>
+              <div class="menu-item__name">Oha Soup</div>
+              <p class="menu-item__desc">Tender oha leaves in a cocoyam thickened base with assorted meats, dried fish, and crayfish. Deeply aromatic and comforting.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;12,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="11500">
+            <div>
+              <div class="menu-item__name">Egusi Soup</div>
+              <p class="menu-item__desc">Ground melon seed soup fried in red palm oil with assorted meats, smoked fish, stockfish, uziza, and bitter leaf.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;11,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-cat-label">Pepper Soup</div>
+
+          <div class="menu-item" data-price="9500">
+            <div>
+              <span class="menu-item__badge badge-spicy">Spicy</span>
+              <div class="menu-item__name">Fish Pepper Soup</div>
+              <p class="menu-item__desc">Fresh catfish in a fiery broth of uziza, utazi, ehuru, and freshly ground pepper soup spices. Light and intensely flavoured.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;9,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="10500">
+            <div>
+              <span class="menu-item__badge badge-spicy">Spicy</span>
+              <div class="menu-item__name">Goat Meat Pepper Soup</div>
+              <p class="menu-item__desc">Tender goat meat simmered low and slow in a rich, aromatic pepper soup broth. A Nigerian party staple, elevated.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;10,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="9000">
+            <div>
+              <span class="menu-item__badge badge-spicy">Spicy</span>
+              <div class="menu-item__name">Cow Leg Pepper Soup</div>
+              <p class="menu-item__desc">Slow braised cow leg (bokoto) in robust pepper soup broth. Gelatinous, deeply savoury, and warming.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;9,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-cat-label">Rice &amp; Swallows</div>
+
+          <div class="menu-item" data-price="8500">
+            <div>
+              <span class="menu-item__badge badge-sig">Signature</span>
+              <div class="menu-item__name">Ofada Rice with Designer Stew</div>
+              <p class="menu-item__desc">Stone ground local ofada rice served with a rich ayamase (green pepper) stew loaded with assorted meats and locust beans.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;8,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="7500">
+            <div>
+              <span class="menu-item__badge badge-sig">House Favourite</span>
+              <div class="menu-item__name">Jollof Rice (Party Style)</div>
+              <p class="menu-item__desc">Smoky party jollof cooked over open hardwood fire in a cast iron pot. Served with fried plantain and your choice of protein.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;7,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="7000">
+            <div>
+              <div class="menu-item__name">Fried Rice</div>
+              <p class="menu-item__desc">Wok tossed long grain rice with mixed vegetables, eggs, soy, and assorted proteins. Served with coleslaw and fried plantain.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;7,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="4500">
+            <div>
+              <div class="menu-item__name">Pounded Yam</div>
+              <p class="menu-item__desc">Smooth, stretchy pounded yam made from fresh yam tubers. Served with your choice of soup from our selection above.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;4,500</span>
+              <span class="menu-item__note">+ soup price</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="3500">
+            <div>
+              <div class="menu-item__name">Eba (Garri)</div>
+              <p class="menu-item__desc">Classic golden eba made from premium garri. Firm, smooth, and perfect with any of our soups.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;3,500</span>
+              <span class="menu-item__note">+ soup price</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="9500">
+            <div>
+              <span class="menu-item__badge badge-sig">House Favourite</span>
+              <div class="menu-item__name">Amala with Ewedu &amp; Gbegiri</div>
+              <p class="menu-item__desc">Dark yam flour amala served with silky ewedu (jute leaf) soup and smooth gbegiri (bean soup), topped with biscuit beef and assorted.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;9,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-cat-label">Grills &amp; Specialties</div>
+
+          <div class="menu-item" data-price="8500">
+            <div>
+              <span class="menu-item__badge badge-sig">Signature</span>
+              <div class="menu-item__name">Suya Platter</div>
+              <p class="menu-item__desc">Prime beef suya skewers coated in our house yaji spice blend, grilled over hardwood coal. Served with sliced onions, tomatoes, and roasted groundnuts.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;8,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="9000">
+            <div>
+              <span class="menu-item__badge badge-spicy">Spicy</span>
+              <div class="menu-item__name">Asun</div>
+              <p class="menu-item__desc">Fire grilled and peppered smoked goat meat, chopped and tossed in scotch bonnet, onions, and seasoning. Highly addictive.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;9,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="11000">
+            <div>
+              <span class="menu-item__badge badge-sig">Chef's Choice</span>
+              <div class="menu-item__name">Nkwobi</div>
+              <p class="menu-item__desc">Spiced cow foot in a velvety palm oil and edible potash sauce with utazi leaves, onions, and crayfish. Best enjoyed with cold drinks.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;11,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="13000">
+            <div>
+              <span class="menu-item__badge badge-sig">Specialty</span>
+              <div class="menu-item__name">Isi Ewu</div>
+              <p class="menu-item__desc">Seasoned goat head slow cooked and served in a rich edible potash and palm oil sauce with utazi, onions, and ugba. A true delicacy.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;13,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== CONTINENTAL & FUSION ===== -->
+      <div class="menu-section" id="continental">
+        <div class="menu-list">
+
+          <div class="menu-cat-label">Chef's Signatures</div>
+
+          <div class="menu-item" data-price="28500">
+            <div>
+              <span class="menu-item__badge badge-sig">Signature</span>
+              <div class="menu-item__name">Suya Glazed Wagyu Ribs</div>
+              <p class="menu-item__desc">Slow braised wagyu short ribs coated in house suya spice, served with jollof risotto and roasted plantain.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;28,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="35000">
+            <div>
+              <span class="menu-item__badge badge-sig">Signature</span>
+              <div class="menu-item__name">Palm Butter Lobster</div>
+              <p class="menu-item__desc">Butter poached Atlantic lobster tail in a velvety palm nut bisque, finished with crispy plantain chips and microherbs.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;35,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="22000">
+            <div>
+              <div class="menu-item__name">Egusi Crusted Sea Bass</div>
+              <p class="menu-item__desc">Pan seared sea bass with an egusi seed crust, miso infused beurre blanc, and wilted water spinach.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;22,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-cat-label">New Additions</div>
+
+          <div class="menu-item" data-price="32000">
+            <div>
+              <span class="menu-item__badge badge-new">New</span>
+              <div class="menu-item__name">Grilled Lamb Rack with Suya Crust</div>
+              <p class="menu-item__desc">French trimmed lamb rack marinated in suya spice and garlic, roasted to a perfect blush pink. Served with yam fondant and hibiscus jus.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;32,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="26500">
+            <div>
+              <span class="menu-item__badge badge-new">New</span>
+              <div class="menu-item__name">Duck Breast with Bitter Leaf Jus</div>
+              <p class="menu-item__desc">Pan seared magret duck breast, ofe onugbu reduction, roasted cassava puree, and caramelised shallots.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;26,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="24000">
+            <div>
+              <span class="menu-item__badge badge-new">New</span>
+              <div class="menu-item__name">Oxtail Bourguignon with Eba Gnocchi</div>
+              <p class="menu-item__desc">Slow braised oxtail in red wine and smoked tomato sauce, served with pillowy eba gnocchi and crispy shallots.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;24,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="18500">
+            <div>
+              <span class="menu-item__badge badge-new">New</span>
+              <div class="menu-item__name">Truffle Jollof Risotto</div>
+              <p class="menu-item__desc">Arborio rice cooked in smoked tomato jollof base with parmesan, finished with black truffle oil and topped with grilled king prawns.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;18,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="19500">
+            <div>
+              <div class="menu-item__name">Grilled Tiger Prawns</div>
+              <p class="menu-item__desc">Jumbo tiger prawns chargrilled with garlic butter, lemon, fresh chilli, and a palm oil beurre blanc. Served with coconut rice.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;19,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== SMALL CHOPS & STARTERS ===== -->
+      <div class="menu-section" id="starters">
+        <div class="menu-list">
+
+          <div class="menu-cat-label">Small Chops</div>
+
+          <div class="menu-item" data-price="3500">
+            <div>
+              <span class="menu-item__badge badge-veg">Vegetarian</span>
+              <div class="menu-item__name">Puff Puff</div>
+              <p class="menu-item__desc">Light, pillowy deep fried dough balls dusted in cinnamon sugar. Served with a spiced honey dipping sauce. (10 pieces)</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;3,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="4500">
+            <div>
+              <div class="menu-item__name">Spring Rolls</div>
+              <p class="menu-item__desc">Crispy golden rolls filled with spiced minced chicken, cabbage, carrots, and glass noodles. Served with sweet chilli sauce. (5 pieces)</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;4,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="4000">
+            <div>
+              <div class="menu-item__name">Samosa</div>
+              <p class="menu-item__desc">Flaky pastry triangles stuffed with spiced beef and potato filling. Served with mint yoghurt and tamarind chutney. (5 pieces)</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;4,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="7500">
+            <div>
+              <span class="menu-item__badge badge-spicy">Spicy</span>
+              <div class="menu-item__name">Chicken Wings</div>
+              <p class="menu-item__desc">Six jumbo wings marinated in suya spice, fried crisp, and tossed in your choice of sauce: peppered, BBQ, or garlic butter. (6 pieces)</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;7,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="8500">
+            <div>
+              <span class="menu-item__badge badge-spicy">Spicy</span>
+              <span class="menu-item__badge badge-sig">Specialty</span>
+              <div class="menu-item__name">Peppered Snails</div>
+              <p class="menu-item__desc">Giant African land snails sauteed in a rich blend of scotch bonnet, tatashe, onions, and spices. A classic Nigerian delicacy.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;8,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="5500">
+            <div>
+              <span class="menu-item__badge badge-spicy">Spicy</span>
+              <div class="menu-item__name">Peppered Gizzard</div>
+              <p class="menu-item__desc">Chicken gizzard slow cooked till tender, then wok tossed in a hot pepper sauce with onions and bell peppers.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;5,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="5000">
+            <div>
+              <div class="menu-item__name">Fish Fingers</div>
+              <p class="menu-item__desc">Hand cut catfish fillets in a seasoned breadcrumb crust, golden fried and served with tartar sauce and chilli dip. (5 pieces)</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;5,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="12500">
+            <div>
+              <span class="menu-item__badge badge-sig">Signature</span>
+              <div class="menu-item__name">Eden Small Chops Platter</div>
+              <p class="menu-item__desc">A grand selection of puff puff, spring rolls, samosa, chicken wings, and fish fingers. Perfect for sharing. Serves 2 to 4.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;12,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-cat-label">Starters &amp; Soups</div>
+
+          <div class="menu-item" data-price="4500">
+            <div>
+              <span class="menu-item__badge badge-new">Chef's Pick</span>
+              <div class="menu-item__name">Ofe Onugbu Velout&eacute;</div>
+              <p class="menu-item__desc">Bitter leaf cream soup with smoked crayfish foam and yam gnocchi. A fine dining reinterpretation of a classic.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;4,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="5200">
+            <div>
+              <span class="menu-item__badge badge-spicy">Spicy</span>
+              <div class="menu-item__name">Pepper Soup Mussels</div>
+              <p class="menu-item__desc">Fresh mussels steamed in a classic Nigerian pepper soup broth with uziza leaves and fresh chilli.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;5,200</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="3800">
+            <div>
+              <span class="menu-item__badge badge-veg">Vegetarian</span>
+              <div class="menu-item__name">Roasted Plantain Bruschetta</div>
+              <p class="menu-item__desc">Caramelised ripe plantain slices with tomato concass&eacute;, fresh herbs, and aged balsamic.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;3,800</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== DESSERTS ===== -->
+      <div class="menu-section" id="desserts">
+        <div class="menu-list">
+
+          <div class="menu-item" data-price="5500">
+            <div>
+              <span class="menu-item__badge badge-sig">Signature</span>
+              <div class="menu-item__name">Hibiscus &amp; Dark Chocolate Tart</div>
+              <p class="menu-item__desc">Bittersweet 70% dark chocolate ganache in a hibiscus infused shortcrust, topped with candied zobo jelly and gold dust.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;5,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="4200">
+            <div>
+              <div class="menu-item__name">Tiger Nut Cr&egrave;me Br&ucirc;l&eacute;e</div>
+              <p class="menu-item__desc">Classic French cr&egrave;me br&ucirc;l&eacute;e infused with tigernut (ofio) milk, vanilla, and cardamom.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;4,200</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="4800">
+            <div>
+              <span class="menu-item__badge badge-new">New</span>
+              <div class="menu-item__name">Chin Chin Ice Cream Sundae</div>
+              <p class="menu-item__desc">House made vanilla and coconut ice cream layered with crunchy chin chin, warm caramel sauce, and roasted groundnuts.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;4,800</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="5000">
+            <div>
+              <div class="menu-item__name">Zobo Panna Cotta</div>
+              <p class="menu-item__desc">Silky coconut panna cotta infused with zobo (hibiscus), set on a spiced ginger jelly and garnished with dried rose petals.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;5,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== COCKTAILS ===== -->
+      <div class="menu-section" id="cocktails">
+        <div class="menu-list">
+
+          <div class="menu-cat-label">Signature Cocktails</div>
+
+          <div class="menu-item" data-price="7500">
+            <div>
+              <span class="menu-item__badge badge-sig">Signature</span>
+              <div class="menu-item__name">The Golden Hour</div>
+              <p class="menu-item__desc">Aged rum, fresh mango puree, passion fruit, ginger syrup, and lime. Shaken and served over ice with a dehydrated mango garnish.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;7,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="7000">
+            <div>
+              <span class="menu-item__badge badge-sig">Signature</span>
+              <div class="menu-item__name">Sunset Boulevard</div>
+              <p class="menu-item__desc">Premium vodka, house hibiscus syrup, fresh lemon juice, and a prosecco float. Strikingly crimson with a gold foam crown.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;7,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="6500">
+            <div>
+              <div class="menu-item__name">Victoria Island Sour</div>
+              <p class="menu-item__desc">Blended Scotch whisky, fresh zobo reduction, lemon juice, and egg white. Served with a smoky bitters mist.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;6,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="6000">
+            <div>
+              <div class="menu-item__name">Adaeze's Garden</div>
+              <p class="menu-item__desc">London dry gin, fresh cucumber, Thai basil, elderflower tonic, and a squeeze of yuzu. Crisp, floral, and refreshing.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;6,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="5500">
+            <div>
+              <div class="menu-item__name">Lagos Nights</div>
+              <p class="menu-item__desc">Dark rum, toasted coconut cream, fresh pineapple, lime, and a grated nutmeg finish. Tropical, bold, and unapologetically Lagos.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;5,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="8500">
+            <div>
+              <span class="menu-item__badge badge-sig">Premium</span>
+              <div class="menu-item__name">The Terrace Fizz</div>
+              <p class="menu-item__desc">Champagne, mango liqueur, fresh mint, and a squeeze of pink grapefruit. Served in a flute with edible gold leaf. Best at golden hour.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;8,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="6000">
+            <div>
+              <span class="menu-item__badge badge-spicy">Has a Kick</span>
+              <div class="menu-item__name">Neon Dusk</div>
+              <p class="menu-item__desc">Silver tequila, fresh tamarind, chilli syrup, agave nectar, and lime. Served on a smoked salt rim. Bold and electric.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;6,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="7000">
+            <div>
+              <span class="menu-item__badge badge-sig">Signature</span>
+              <div class="menu-item__name">The Last Light</div>
+              <p class="menu-item__desc">Hennessy VSOP, zobo syrup, fresh lemon, raw honey, and Angostura bitters. Stirred, served neat with a flamed orange peel.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;7,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="7500">
+            <div>
+              <span class="menu-item__badge badge-sig">Chef's Pick</span>
+              <div class="menu-item__name">Smoky Eden (Mezcal)</div>
+              <p class="menu-item__desc">Artisan mezcal, smoked pineapple syrup, passion fruit, fresh chilli, and lime. Served with a hibiscus salt rim. Complex and unforgettable.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;7,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="5500">
+            <div>
+              <div class="menu-item__name">Eden's Elixir</div>
+              <p class="menu-item__desc">Amaretto, fresh orange juice, cinnamon syrup, and a cream float. Warm, indulgent, and deeply aromatic.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;5,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== MOCKTAILS ===== -->
+      <div class="menu-section" id="mocktails">
+        <div class="menu-list">
+
+          <div class="menu-cat-label">Zero Proof, Full Flavour</div>
+
+          <div class="menu-item" data-price="3500">
+            <div>
+              <span class="menu-item__badge badge-na">Non Alcoholic</span>
+              <span class="menu-item__badge badge-sig">Signature</span>
+              <div class="menu-item__name">Pink Hibiscus Royale</div>
+              <p class="menu-item__desc">House made zobo concentrate, fresh ginger, lemon juice, and sparkling water. Poured over ice with a dried rose petal garnish.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;3,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="3000">
+            <div>
+              <span class="menu-item__badge badge-na">Non Alcoholic</span>
+              <div class="menu-item__name">Golden Mango Sunrise</div>
+              <p class="menu-item__desc">Fresh mango puree, passion fruit, orange juice, and grenadine layered for a beautiful sunrise effect. Served tall with fresh mint.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;3,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="3000">
+            <div>
+              <span class="menu-item__badge badge-na">Non Alcoholic</span>
+              <div class="menu-item__name">Garden of Eden Cooler</div>
+              <p class="menu-item__desc">Fresh cucumber juice, lemongrass syrup, mint, lime, and sparkling water with a light agave drizzle. Cool and meditative.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;3,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="2800">
+            <div>
+              <span class="menu-item__badge badge-na">Non Alcoholic</span>
+              <div class="menu-item__name">Lagos Lemonade</div>
+              <p class="menu-item__desc">Fresh lemon and lime juice with African pepper infused syrup, fresh ginger, and still water. Zesty with a slow warming heat.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;2,800</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="3200">
+            <div>
+              <span class="menu-item__badge badge-na">Non Alcoholic</span>
+              <div class="menu-item__name">The Coconut Chill</div>
+              <p class="menu-item__desc">Fresh coconut water, pineapple juice, cream of coconut, and a float of toasted coconut shavings. Tropical and utterly refreshing.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;3,200</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="2800">
+            <div>
+              <span class="menu-item__badge badge-na">Non Alcoholic</span>
+              <div class="menu-item__name">Tamarind Twist</div>
+              <p class="menu-item__desc">House made tamarind concentrate, brown sugar, fresh lime, and ginger beer. Deep, tangy, and wildly satisfying.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;2,800</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="3000">
+            <div>
+              <span class="menu-item__badge badge-na">Non Alcoholic</span>
+              <div class="menu-item__name">Ginger Sunset Fizz</div>
+              <p class="menu-item__desc">Freshly pressed ginger juice, lemon, honey syrup, and premium sparkling water. Alive with warmth and citrus brightness.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;3,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="3500">
+            <div>
+              <span class="menu-item__badge badge-na">Non Alcoholic</span>
+              <span class="menu-item__badge badge-sig">Fan Favourite</span>
+              <div class="menu-item__name">Tiger's Milk</div>
+              <p class="menu-item__desc">House made tigernut (ofio) milk blended with coconut cream, vanilla, and a pinch of cinnamon. Creamy, nourishing, and naturally sweet.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;3,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="2500">
+            <div>
+              <span class="menu-item__badge badge-na">Non Alcoholic</span>
+              <div class="menu-item__name">Midnight Zobo Spritz</div>
+              <p class="menu-item__desc">Deep red hibiscus tea, star anise, cloves, fresh orange, and sparkling water over ice. Moody, complex, and beautiful in the glass.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;2,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="3000">
+            <div>
+              <span class="menu-item__badge badge-na">Non Alcoholic</span>
+              <div class="menu-item__name">Tropical Eden</div>
+              <p class="menu-item__desc">Watermelon, pineapple, and soursop blended fresh with a hint of mint and a squeeze of lime. Poured over crushed ice.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;3,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== WINES & SPIRITS ===== -->
+      <div class="menu-section" id="wines">
+        <div class="menu-list">
+
+          <div class="menu-cat-label">Red Wine</div>
+
+          <div class="menu-item" data-price="32000">
+            <div>
+              <div class="menu-item__name">House Shiraz / Cabernet</div>
+              <p class="menu-item__desc">Full bodied South African red with dark fruit, pepper, and smoky oak notes. Pairs beautifully with grilled meats.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;32,000</span>
+              <span class="menu-item__note">per bottle &middot; glass &#8358;8,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="38000">
+            <div>
+              <span class="menu-item__badge badge-sig">Reserve</span>
+              <div class="menu-item__name">Merlot Reserve</div>
+              <p class="menu-item__desc">Velvety Bordeaux style merlot with plum, dark cherry, and cedar on the finish. Elegant and long.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;38,000</span>
+              <span class="menu-item__note">per bottle &middot; glass &#8358;10,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="85000">
+            <div>
+              <span class="menu-item__badge badge-sig">Premium</span>
+              <div class="menu-item__name">Ch&acirc;teau Margaux (2018)</div>
+              <p class="menu-item__desc">First growth Bordeaux. Exceptional complexity: violets, blackcurrant, graphite, and a finish that lingers for minutes. A truly special bottle.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;85,000</span>
+              <span class="menu-item__note">per bottle</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-cat-label">White Wine</div>
+
+          <div class="menu-item" data-price="30000">
+            <div>
+              <div class="menu-item__name">House Sauvignon Blanc</div>
+              <p class="menu-item__desc">Crisp New Zealand Sauvignon Blanc with passionfruit, lime, and fresh cut grass. Brilliant with seafood.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;30,000</span>
+              <span class="menu-item__note">per bottle &middot; glass &#8358;8,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="36000">
+            <div>
+              <span class="menu-item__badge badge-sig">Reserve</span>
+              <div class="menu-item__name">Chardonnay Reserve</div>
+              <p class="menu-item__desc">Burgundy style white Burgundy with butter, vanilla, and toasted hazelnut. Aged in French oak for 12 months.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;36,000</span>
+              <span class="menu-item__note">per bottle &middot; glass &#8358;9,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="32000">
+            <div>
+              <div class="menu-item__name">Pinot Grigio</div>
+              <p class="menu-item__desc">Italian Pinot Grigio with green apple, white peach, and a clean mineral finish. Light, refreshing, and versatile.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;32,000</span>
+              <span class="menu-item__note">per bottle &middot; glass &#8358;8,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-cat-label">Champagne &amp; Sparkling</div>
+
+          <div class="menu-item" data-price="28000">
+            <div>
+              <div class="menu-item__name">House Prosecco</div>
+              <p class="menu-item__desc">Italian DOC Prosecco. Light bubbles, green apple, white flowers, and a clean, dry finish. Perfect as an aperitif.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;28,000</span>
+              <span class="menu-item__note">per bottle &middot; glass &#8358;7,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="95000">
+            <div>
+              <span class="menu-item__badge badge-sig">Premium</span>
+              <div class="menu-item__name">Mo&euml;t &amp; Chandon Imp&eacute;rial Brut</div>
+              <p class="menu-item__desc">The world's most celebrated champagne. Bright fruitiness, seductive creaminess, and an elegant maturity. Iconic.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;95,000</span>
+              <span class="menu-item__note">per bottle</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="105000">
+            <div>
+              <span class="menu-item__badge badge-sig">Premium</span>
+              <div class="menu-item__name">Veuve Clicquot Yellow Label</div>
+              <p class="menu-item__desc">Rich and toasty with brioche, vanilla, and ripe yellow fruit. The iconic orange label. An unmistakeable statement of celebration.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;105,000</span>
+              <span class="menu-item__note">per bottle</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-cat-label">Whiskey</div>
+
+          <div class="menu-item" data-price="9500">
+            <div>
+              <span class="menu-item__badge badge-sig">Premium</span>
+              <div class="menu-item__name">Hennessy VSOP</div>
+              <p class="menu-item__desc">Rich cognac with aromas of pear, clove, vanilla, and oak. Smooth, powerful, and deeply satisfying. Served neat or on the rocks.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;9,500</span>
+              <span class="menu-item__note">per single (50ml)</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="8000">
+            <div>
+              <div class="menu-item__name">Glenfiddich 12yr Single Malt</div>
+              <p class="menu-item__desc">Approachable Speyside Scotch with fresh pear, creamy toffee, and subtle oak. The world's most awarded single malt.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;8,000</span>
+              <span class="menu-item__note">per single (50ml)</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="6500">
+            <div>
+              <div class="menu-item__name">Johnnie Walker Black Label</div>
+              <p class="menu-item__desc">Iconic blended Scotch with dark fruit, vanilla, and smoky wood. Versatile and consistently excellent.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;6,500</span>
+              <span class="menu-item__note">per single (50ml)</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="5500">
+            <div>
+              <div class="menu-item__name">Jack Daniel's Old No. 7</div>
+              <p class="menu-item__desc">Tennessee whiskey charcoal mellowed for a smooth, sweet finish. Notes of vanilla, caramel, and toasted oak.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;5,500</span>
+              <span class="menu-item__note">per single (50ml)</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-cat-label">Vodka</div>
+
+          <div class="menu-item" data-price="7000">
+            <div>
+              <span class="menu-item__badge badge-sig">Premium</span>
+              <div class="menu-item__name">Grey Goose</div>
+              <p class="menu-item__desc">Ultra premium French vodka distilled from single origin Picardie wheat. Exceptionally smooth with a clean, soft finish.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;7,000</span>
+              <span class="menu-item__note">per single (50ml)</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="4500">
+            <div>
+              <div class="menu-item__name">Absolut Vodka</div>
+              <p class="menu-item__desc">Swedish winter wheat vodka. Clean, crisp, and pure with a distinct grain character. Perfect in cocktails or straight over ice.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;4,500</span>
+              <span class="menu-item__note">per single (50ml)</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-cat-label">Gin</div>
+
+          <div class="menu-item" data-price="8500">
+            <div>
+              <span class="menu-item__badge badge-sig">Premium</span>
+              <div class="menu-item__name">Hendrick's Gin</div>
+              <p class="menu-item__desc">Scottish gin distilled with rose and cucumber. Wonderfully unusual, floral, and refreshing. Served over ice with tonic and cucumber.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;8,500</span>
+              <span class="menu-item__note">per single (50ml)</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="5500">
+            <div>
+              <div class="menu-item__name">Bombay Sapphire</div>
+              <p class="menu-item__desc">Vapour infused London dry gin with 10 hand selected botanicals. Bright juniper, citrus, and spice. Clean and complex.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;5,500</span>
+              <span class="menu-item__note">per single (50ml)</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="5000">
+            <div>
+              <div class="menu-item__name">Tanqueray London Dry</div>
+              <p class="menu-item__desc">Classic London dry gin with four botanicals: juniper, coriander, angelica root, and liquorice. Bold and classic.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;5,000</span>
+              <span class="menu-item__note">per single (50ml)</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== NIGERIAN DRINKS ===== -->
+      <div class="menu-section" id="nigdrinks">
+        <div class="menu-list">
+
+          <div class="menu-cat-label">House Made</div>
+
+          <div class="menu-item" data-price="2000">
+            <div>
+              <span class="menu-item__badge badge-veg">Vegan</span>
+              <span class="menu-item__badge badge-sig">House Made</span>
+              <div class="menu-item__name">Zobo (Hibiscus Drink)</div>
+              <p class="menu-item__desc">Our house recipe zobo brewed fresh daily with dried hibiscus, whole cloves, cinnamon, pineapple skin, and fresh ginger. Naturally sweetened.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;2,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="1800">
+            <div>
+              <span class="menu-item__badge badge-veg">Vegan</span>
+              <span class="menu-item__badge badge-sig">House Made</span>
+              <div class="menu-item__name">Kunu (Millet Drink)</div>
+              <p class="menu-item__desc">Smooth, lightly spiced millet and sorghum kunu made in house. Earthy, creamy, and incredibly refreshing. Served chilled.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;1,800</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-cat-label">Classic Nigerian Favourites</div>
+
+          <div class="menu-item" data-price="3500">
+            <div>
+              <div class="menu-item__name">Chapman</div>
+              <p class="menu-item__desc">Nigeria's beloved cocktail, alcohol free. Fanta, Sprite, Ribena, cucumber slices, orange, and a splash of grenadine over ice.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;3,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="1500">
+            <div>
+              <div class="menu-item__name">Maltina</div>
+              <p class="menu-item__desc">Nigeria's iconic premium malt drink. Rich, sweet, and full bodied with a deep barley malt flavour. Served chilled.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;1,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="1500">
+            <div>
+              <div class="menu-item__name">Fayrouz (Pineapple or Apple)</div>
+              <p class="menu-item__desc">Light, lightly sparkling malt drink with your choice of fresh pineapple or crisp apple flavour. Refreshing and not too sweet.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;1,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-cat-label">Beers</div>
+
+          <div class="menu-item" data-price="2000">
+            <div>
+              <div class="menu-item__name">Bullet (Extra Stout)</div>
+              <p class="menu-item__desc">Bold Nigerian extra stout. Dark roasted malt, bitter chocolate, and a dry, lingering finish. A firm favourite at the bar.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;2,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="2000">
+            <div>
+              <div class="menu-item__name">Origin (Premium Lager)</div>
+              <p class="menu-item__desc">Crisp, clean Nigerian premium lager with a subtle grain sweetness and refreshing bitter finish. Best served ice cold.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;2,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="1800">
+            <div>
+              <div class="menu-item__name">Trophy Lager</div>
+              <p class="menu-item__desc">Light, effervescent Nigerian lager with a mild, easy drinking character. Clean and refreshing on a warm Lagos evening.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;1,800</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="1800">
+            <div>
+              <div class="menu-item__name">Gulder Premium Lager</div>
+              <p class="menu-item__desc">Nigeria's original premium lager since 1970. Slightly bitter, full of character, with a satisfying hop forward finish.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;1,800</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== SOFT DRINKS & JUICES ===== -->
+      <div class="menu-section" id="softies">
+        <div class="menu-list">
+
+          <div class="menu-cat-label">Fresh Juices</div>
+
+          <div class="menu-item" data-price="2800">
+            <div>
+              <span class="menu-item__badge badge-veg">Fresh Pressed</span>
+              <div class="menu-item__name">Fresh Orange Juice</div>
+              <p class="menu-item__desc">Freshly squeezed Valencia oranges. Pure, bright, and packed with natural sweetness. No additives, no shortcuts.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;2,800</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="3000">
+            <div>
+              <span class="menu-item__badge badge-veg">Fresh Pressed</span>
+              <div class="menu-item__name">Fresh Watermelon Juice</div>
+              <p class="menu-item__desc">Blended fresh Nigerian watermelon with a squeeze of lime and mint. Hydrating, naturally sweet, and deeply refreshing.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;3,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="2800">
+            <div>
+              <span class="menu-item__badge badge-veg">Fresh Pressed</span>
+              <div class="menu-item__name">Fresh Pineapple Juice</div>
+              <p class="menu-item__desc">Cold pressed fresh pineapple with a pinch of cayenne and a squeeze of lime. Tropical, tangy, and invigorating.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;2,800</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="3200">
+            <div>
+              <span class="menu-item__badge badge-veg">Fresh Pressed</span>
+              <div class="menu-item__name">Mixed Tropical Juice</div>
+              <p class="menu-item__desc">A blend of pineapple, mango, passion fruit, and soursop. Vibrant, complex, and utterly West African in spirit.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;3,200</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="2500">
+            <div>
+              <span class="menu-item__badge badge-veg">Fresh Pressed</span>
+              <div class="menu-item__name">Ginger Lemonade</div>
+              <p class="menu-item__desc">Freshly pressed ginger and lemon with raw honey and still water. Warming, cleansing, and beautifully balanced.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;2,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-cat-label">Soft Drinks</div>
+
+          <div class="menu-item" data-price="1200">
+            <div>
+              <div class="menu-item__name">Coca Cola / Diet Coke</div>
+              <p class="menu-item__desc">The world's most recognised soft drink. Served ice cold in a chilled glass with a wedge of fresh lime.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;1,200</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="1200">
+            <div>
+              <div class="menu-item__name">Sprite / Fanta</div>
+              <p class="menu-item__desc">Classic carbonated soft drinks served chilled. Sprite for crisp lemon lime, Fanta for bright orange flavour.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;1,200</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="1200">
+            <div>
+              <div class="menu-item__name">Tonic Water</div>
+              <p class="menu-item__desc">Premium Schweppes tonic with a clean, bitter quinine edge. Essential with gin, or wonderfully refreshing on its own over ice.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;1,200</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-cat-label">Water</div>
+
+          <div class="menu-item" data-price="1000">
+            <div>
+              <div class="menu-item__name">Still Water (500ml)</div>
+              <p class="menu-item__desc">Premium still mineral water served chilled. Pure, clean, and essential.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;1,000</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item" data-price="1500">
+            <div>
+              <div class="menu-item__name">Sparkling Water (500ml)</div>
+              <p class="menu-item__desc">San Pellegrino natural mineral water with fine, persistent bubbles. The sophisticated choice at the table.</p>
+            </div>
+            <div class="menu-item__right">
+              <span class="menu-item__price">&#8358;1,500</span>
+              <div class="qty-control">
+                <button class="qty-btn" data-action="dec">&#8722;</button>
+                <input class="qty-input" type="number" value="0" min="0" readonly />
+                <button class="qty-btn" data-action="inc">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STICKY ORDER BAR -->
+  <div class="order-bar" id="order-bar">
+    <span>Order Total: <strong id="order-total">&#8358;0.00</strong></span>
+    <button class="btn btn-gold" onclick="showToast('Order placed! We\'ll confirm shortly.')">Place Order</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <h3>Eden @ Sunset</h3>
+          <p>A fine dining sanctuary where West African flavour meets global technique. Open Tuesday through Sunday.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="ordering.html">Menu</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Discover</h4>
+          <ul>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="reservations.html">Reservations</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Visit Us</h4>
+          <ul>
+            <li><a href="#">14 Sunset Boulevard, Victoria Island, Lagos</a></li>
+            <li><a href="tel:+2341234567890">+234 123 456 7890</a></li>
+            <li><a href="mailto:hello@edenatsunset.com">hello@edenatsunset.com</a></li>
+            <li><a href="#">Tue to Sun: 12pm  to  11pm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Eden @ Sunset. All rights reserved.</span>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Twitter">TW</a>
+          <a href="#" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.querySelectorAll('.menu-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    function updateOrderTotal() {
+      let total = 0;
+      document.querySelectorAll('.menu-item').forEach(item => {
+        total += (parseInt(item.querySelector('.qty-input')?.value) || 0) * (parseFloat(item.dataset.price) || 0);
+      });
+      const bar = document.getElementById('order-bar');
+      if (bar) bar.classList.toggle('visible', total > 0);
+      const el = document.getElementById('order-total');
+      if (el) el.textContent = '₦' + total.toLocaleString('en-NG', { minimumFractionDigits: 2 });
+    }
+  </script>
+</body>
+</html>
